@@ -1,0 +1,162 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Bricolage Grotesque", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    min-height: 100%;
+    font-family: var(--font-sans);
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* Tactile pebbled navy leather surface for the passport cover */
+.leather-surface {
+  background-color: #13203b;
+  background-image:
+    radial-gradient(circle at 22% 18%, rgba(71, 99, 152, 0.22), transparent 52%),
+    radial-gradient(circle at 80% 85%, rgba(4, 9, 20, 0.55), transparent 55%),
+    radial-gradient(rgba(255, 255, 255, 0.045) 1px, transparent 1px),
+    radial-gradient(rgba(0, 0, 0, 0.28) 1px, transparent 1px),
+    linear-gradient(155deg, #1b2d52 0%, #13203b 48%, #0d1629 100%);
+  background-size: 100% 100%, 100% 100%, 5px 5px, 7px 7px, 100% 100%;
+  background-position: 0 0, 0 0, 0 0, 2px 3px, 0 0;
+}
+
+/* Subtle embossed gold-ivory foil look */
+.foil-text {
+  color: #ebe2cf;
+  text-shadow:
+    0 1px 0 rgba(0, 0, 0, 0.55),
+    0 -0.5px 0 rgba(255, 248, 232, 0.18);
+}
+
+/* Fine leather perimeter stitching */
+.passport-stitch {
+  box-shadow: inset 0 0 0 1px rgba(235, 226, 207, 0.14);
+}
+
+/* Warm cotton rag paper surface for inner passport spread */
+.paper-surface {
+  background-color: #f4efe3;
+  background-image:
+    radial-gradient(rgba(62, 50, 32, 0.032) 0.75px, transparent 0.75px),
+    radial-gradient(rgba(255, 255, 255, 0.5) 0.75px, transparent 0.75px),
+    linear-gradient(180deg, #f7f3e8 0%, #f2ecde 100%);
+  background-size: 9px 9px, 13px 13px, 100% 100%;
+  background-position: 0 0, 4px 5px, 0 0;
+}
+
+/* Spine fold shadow inside open passport spread */
+.spine-shadow-left {
+  background: linear-gradient(90deg, transparent 78%, rgba(28, 24, 18, 0.06) 91%, rgba(20, 16, 12, 0.18) 100%);
+}
+
+.spine-shadow-right {
+  background: linear-gradient(270deg, transparent 78%, rgba(28, 24, 18, 0.06) 91%, rgba(20, 16, 12, 0.16) 100%);
+}
+
+/* Subtle cutting mat surface grain */
+.cutting-mat-bg {
+  background:
+    radial-gradient(ellipse 75% 68% at 50% 42%, #24683d 0%, #1d5732 45%, #164427 80%, #10321d 100%);
+}
+
+/* Slow drifting dappled sunlight & botanical leaf shadows */
+@keyframes leafDriftA {
+  0%, 100% {
+    transform: translate3d(-1.5%, -1%, 0) rotate(-4deg) scale(1);
+  }
+  50% {
+    transform: translate3d(2%, 1.5%, 0) rotate(1deg) scale(1.03);
+  }
+}
+
+@keyframes leafDriftB {
+  0%, 100% {
+    transform: translate3d(1.5%, 1%, 0) rotate(3deg) scale(1.02);
+  }
+  50% {
+    transform: translate3d(-2%, -1.5%, 0) rotate(-2deg) scale(0.99);
+  }
+}
+
+.leaf-shadow-a {
+  animation: leafDriftA 22s ease-in-out infinite;
+}
+
+.leaf-shadow-b {
+  animation: leafDriftB 28s ease-in-out infinite;
+}
+
+/* Micro-shake on stamp impact */
+@keyframes pageImpactShake {
+  0%, 100% { transform: translate3d(0, 0, 0); }
+  20% { transform: translate3d(-2px, 1.5px, 0); }
+  45% { transform: translate3d(2px, -1px, 0); }
+  70% { transform: translate3d(-1px, 0.5px, 0); }
+}
+
+.stamp-impact-shake {
+  animation: pageImpactShake 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Perforation scallops for boarding pass */
+.ticket-perf-vertical {
+  background-image: radial-gradient(circle at 0 8px, transparent 5px, currentColor 5.5px);
+  background-size: 100% 16px;
+}
+
+/* Vintage receipt edge */
+.receipt-tooth {
+  background-image:
+    linear-gradient(-45deg, transparent 5px, #f7f3e8 0),
+    linear-gradient(45deg, transparent 5px, #f7f3e8 0);
+  background-repeat: repeat-x;
+  background-size: 10px 10px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .leaf-shadow-a,
+  .leaf-shadow-b,
+  .stamp-impact-shake {
+    animation: none !important;
+  }
+}
+
+/* Minimal scrollbar for inner drawers */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(235, 226, 207, 0.24);
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(235, 226, 207, 0.38);
+}
+
+/* Clean perspective helpers */
+.perspective-1400 {
+  perspective: 1400px;
+}
+.preserve-3d {
+  transform-style: preserve-3d;
+}
+.backface-hidden {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}

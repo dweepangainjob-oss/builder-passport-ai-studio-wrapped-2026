@@ -1,0 +1,6 @@
+{
+  "name": "Builder Passport — AI Studio Wrapped 2026",
+  "description": "An interactive 2026 builder passport showcasing your year of AI Studio creations, visa stamps, boarding pass usage receipt, draggable stickers, and exportable share card.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
